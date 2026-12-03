@@ -76,8 +76,8 @@ Ask the user the following questions. If they've already provided some answers i
 4. **Data configuration**: Unless the users specifies differently, configure the workflow for
      `condorio` data configuration.
    - `condorio` - is the default for most workflows
-   - `nonsharedfs`- use this if the workflow accesses external data sources, such as s3 or webdav
-   - `sharedfs` - use this if the workflow will run on an HPC cluster (user should explicitly ask for this)
+   - `nonsharedfs`- use this if the workflow accesses external data sources, such as s3 or webdav. Use this also for running on HPC clusters especially, when the jobs in the workflow require a container to run.
+   - `sharedfs` - use this if the workflow will run on an HPC cluster (user should explicitly ask for this) or has MPI jobs in the workflow.
 5. **Iteration pattern**: How does the pipeline parallelize?
    - Per-sample (like tnseq: each sample goes through the same pipeline independently)
    - Per-region/location (like earthquake: loop over geographic regions)
