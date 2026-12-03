@@ -73,19 +73,24 @@ Ask the user the following questions. If they've already provided some answers i
      wrapper** when a single job needs the result; add a dedicated first
      fetch job only for multi-consumer, multi-source, or rate-limited cases
    - Both (reference files + API data)
-4. **Iteration pattern**: How does the pipeline parallelize?
+4. **Data configuration**: Unless the users specifies differently, configure the workflow for
+     `condorio` data configuration.
+   - `condorio` - is the default for most workflows
+   - `nonsharedfs`- use this if the workflow accesses external data sources, such as s3 or webdav
+   - `sharedfs` - use this if the workflow will run on an HPC cluster (user should explicitly ask for this)
+5. **Iteration pattern**: How does the pipeline parallelize?
    - Per-sample (like tnseq: each sample goes through the same pipeline independently)
    - Per-region/location (like earthquake: loop over geographic regions)
    - Single linear pipeline (no parallelism)
    - Fan-out/fan-in (process items in parallel, then merge)
-5. **Tools needed**: List all command-line tools or Python libraries each step uses
-6. **ML component?**: Does the pipeline include model training and/or inference?
+6. **Tools needed**: List all command-line tools or Python libraries each step uses
+7. **ML component?**: Does the pipeline include model training and/or inference?
    - If yes: train-once-predict-many (hub-and-spoke) or train-per-item?
-7. **External data directories?**: Does the pipeline need access to external data directories at runtime (model caches, databases, reference collections)?
+8. **External data directories?**: Does the pipeline need access to external data directories at runtime (model caches, databases, reference collections)?
    - If yes → use CondorIO (`transfer_input_files`) to transfer them to jobs (see Pegasus.md "Transferring Data Directories via CondorIO")
    - Do NOT use container `mounts=[]` for this — CondorIO is preferred
-8. **Container preference**: pip-based (simple) or micromamba (complex bioinformatics)?
-9. **Wrapper type**: Python wrappers (recommended for most) or shell wrappers (for tools with nested output)?
+9. **Container preference**: pip-based (simple) or micromamba (complex bioinformatics)?
+10. **Wrapper type**: Python wrappers (recommended for most) or shell wrappers (for tools with nested output)?
 
 ## Step 3: Select Reference Workflow
 
@@ -334,6 +339,12 @@ Plans clean: 99 compute jobs (24 subjects x 4 steps + 3 aggregation).
 If something genuinely outside the workflow blocks planning — Pegasus not
 installed, an input the user has not supplied yet — say plainly that it is
 unplanned and why, rather than reporting it as done.
+
+## Step 7: Summarize the workflow for the user
+
+The last step in the process should be providing a workflow summary for the user.
+Keep the summary concise. Include key descisions made during the creation of
+the workflow, and how to run the workflow.
 
 ## Full Workflow Repositories
 
